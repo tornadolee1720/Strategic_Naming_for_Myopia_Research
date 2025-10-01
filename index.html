@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顛覆傳統：兒童視力與睡眠的真相</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0a192f;
+            color: #e6f1ff;
+        }
+        .slide {
+            height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+        .card {
+            background-color: rgba(10, 25, 47, 0.85);
+            border: 1px solid #173A5E;
+            backdrop-filter: blur(10px);
+        }
+        .text-accent {
+            color: #64ffda;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 50vh;
+        }
+        .scroll-down {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translate(-50%, 0);
+            }
+            40% {
+                transform: translate(-50%, -20px);
+            }
+            60% {
+                transform: translate(-50%, -10px);
+            }
+        }
+        .interactive-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.1);
+            border-color: #64ffda;
+        }
+        .interactive-card .details {
+            display: none;
+            text-align: left;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="slide1" class="slide bg-cover bg-center" style="background-image: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.8)), url('https://placehold.co/1920x1080/0a192f/e6f1ff?text=');">
+        <div class="slide-content text-center">
+            <h1 class="text-4xl md:text-7xl font-black mb-4">「睡不夠會近視？」</h1>
+            <h2 class="text-2xl md:text-4xl font-bold text-accent mb-8">我們可能都問錯了問題！</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">你一定聽過這個說法。但全球頂尖的統合分析研究顯示：單純的睡眠「時長」，和近視之間並<span class="font-bold text-red-400">沒有</span>直接且強烈的關聯。</p>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto mt-4">真正的關鍵，藏在一個你從未想過的地方...</p>
+        </div>
+        <div class="scroll-down text-accent">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </div>
+
+    <div id="slide2" class="slide">
+        <div class="slide-content">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">你的眼睛裡，藏著一個「時鐘」</h2>
+            <div class="card p-8 rounded-lg">
+                <p class="text-lg md:text-xl mb-6">眼睛不只是用來看東西的相機，它更是身體與外界同步的「感光器」。它會感知<span class="text-accent font-bold">光的有無</span>，告訴大腦現在是白天還是黑夜，進而校準我們全身的生理時鐘（晝夜節律）。</p>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                    <div class="text-center">
+                        <p class="text-6xl">☀️</p>
+                        <p class="mt-2 text-xl font-bold">白天</p>
+                        <p class="text-slate-400">光線進入眼睛</p>
+                    </div>
+                    <div class="text-4xl text-accent font-bold">→</div>
+                     <div class="text-center">
+                        <p class="text-6xl"></p>
+                        <p class="mt-2 text-xl font-bold">主時鐘 (SCN)</p>
+                        <p class="text-slate-400">接收信號，設定節律</p>
+                    </div>
+                    <div class="text-4xl text-accent font-bold">→</div>
+                    <div class="text-center">
+                        <p class="text-6xl"></p>
+                        <p class="mt-2 text-xl font-bold">全身</p>
+                        <p class="text-slate-400">所有器官同步運作</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide3" class="slide">
+        <div class="slide-content">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">白天的「煞車」 vs. 晚上的「生長許可」</h2>
+            <p class="text-lg md:text-xl mb-8 max-w-4xl mx-auto">光線透過兩種關鍵荷爾蒙，像指揮家一樣精準調控眼球的生長節奏。</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-8 rounded-lg border-t-4 border-yellow-300">
+                    <h3 class="text-3xl font-bold text-yellow-300 mb-4">☀️ 多巴胺 Dopamine</h3>
+                    <p class="text-5xl mb-4"></p>
+                    <p class="text-lg">由<span class="font-bold">強光</span>啟動，是抑制眼球過度拉長的「煞車」信號。白天光線越強，這個煞車踩得越穩。</p>
+                </div>
+                <div class="card p-8 rounded-lg border-t-4 border-purple-400">
+                    <h3 class="text-3xl font-bold text-purple-400 mb-4">🌙 褪黑激素 Melatonin</h3>
+                    <p class="text-5xl mb-4"></p>
+                    <p class="text-lg">由<span class="font-bold">黑暗</span>啟動，它會抑制多巴胺，等於鬆開煞車，給予眼球夜間生長的「許可」。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide4" class="slide">
+        <div class="slide-content">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">現代生活，如何讓孩子的眼睛「日夜顛倒」？</h2>
+            <div class="card p-8 rounded-lg">
+                <p class="text-lg md:text-xl mb-6">問題就出在：我們的生活<span class="text-accent font-bold">削弱了白天的煞車</span>，同時<span class="text-red-400 font-bold">干擾了晚上的節律</span>。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+                    <div class="bg-gray-800 p-6 rounded">
+                        <h3 class="text-2xl font-bold mb-3">白天：煞車信號不足 😔</h3>
+                        <p>長時間待在<span class="font-bold">光線昏暗的室內</span>（學校、家裡），無法獲得足夠的強光去啟動多巴胺，等於「煞車」踩得不夠力。</p>
+                    </div>
+                    <div class="bg-red-900/50 p-6 rounded">
+                        <h3 class="text-2xl font-bold text-red-400 mb-3">晚上：節律信號混亂 😠</h3>
+                        <p>睡前使用<span class="font-bold">明亮的螢幕</span>（手機、平板），螢幕藍光會欺騙大腦「現在還是白天！」，強行抑制褪黑激素分泌，讓身體的夜晚遲遲無法開始。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide5" class="slide">
+        <div class="slide-content">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">「戶外活動」的真正超能力，不是看遠方...</h2>
+            <p class="text-lg md:text-xl mb-8">...而是接受「光照劑量」的巨大差異！戶外光線的強度是室內的數百甚至數千倍，能給予最強效的「煞車信號」。</p>
+            <div class="card p-8 rounded-lg">
+                <div class="chart-container">
+                    <canvas id="luxChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide6" class="slide">
+        <div class="slide-content">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">數位雙重打擊：睡前滑手機的代價</h2>
+            <p class="text-lg md:text-xl mb-8">它不只偷走睡眠，更啟動了一個傷害視力的惡性循環。</p>
+            <div class="card p-8 rounded-lg">
+                 <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                    <div class="text-center p-4">
+                        <p class="text-4xl mb-2"></p>
+                        <p class="text-xl font-bold">睡前螢幕</p>
+                    </div>
+                    <div class="text-2xl text-accent font-bold">→</div>
+                    <div class="flex-grow space-y-4">
+                        <div class="bg-blue-900/50 p-4 rounded-lg">
+                            <p><span class="font-bold text-accent">【生化攻擊】</span>藍光抑制褪黑激素 → 晝夜節律紊亂 → 睡眠品質下降</p>
+                        </div>
+                        <div class="bg-orange-900/50 p-4 rounded-lg">
+                             <p><span class="font-bold text-orange-400">【物理攻擊】</span>數位眼疲勞 (DES) → 眼睛乾澀不適 → 更難入睡</p>
+                        </div>
+                    </div>
+                    <div class="text-2xl text-red-400 font-bold">→</div>
+                    <div class="text-center p-4">
+                        <p class="text-4xl mb-2"></p>
+                        <p class="text-xl font-bold">惡性循環</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="slide7" class="slide">
+        <div class="slide-content">
+            <h2 class="text-3xl md:text-5xl font-black mb-6">你的「光照處方箋」：3步驟守護孩子視力</h2>
+            <p class="text-lg md:text-xl mb-8">點擊下方卡片，查看給家長和專業人士的具體行動方案。</p>
+            <div id="prescription-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="interactive-card card p-6 rounded-lg text-center" data-target="details1">
+                    <h3 class="text-2xl font-bold text-accent">上午處方：擁抱日光</h3>
+                    <p class="mt-2 text-slate-400">最大化「煞車信號」</p>
+                    <div id="details1" class="details">
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>每天至少確保1-2小時的戶外活動時間。</li>
+                            <li>在明亮的窗邊吃早餐或做功課。</li>
+                            <li>盡可能步行上下學，增加自然光暴露。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="interactive-card card p-6 rounded-lg text-center" data-target="details2">
+                    <h3 class="text-2xl font-bold text-accent">傍晚處方：數位日落</h3>
+                    <p class="mt-2 text-slate-400">保護「夜晚信號」</p>
+                    <div id="details2" class="details">
+                        <ul class="list-disc list-inside space-y-2">
+                             <li>睡前至少90分鐘，完全關閉所有電子螢幕。</li>
+                             <li>將室內燈光切換為昏暗、溫暖的黃光。</li>
+                             <li>用閱讀實體書、聽故事等活動取代螢幕。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="interactive-card card p-6 rounded-lg text-center" data-target="details3">
+                    <h3 class="text-2xl font-bold text-accent">夜間處方：絕對黑暗</h3>
+                    <p class="mt-2 text-slate-400">確保「節律完整」</p>
+                     <div id="details3" class="details">
+                        <ul class="list-disc list-inside space-y-2">
+                             <li>臥室必須完全黑暗，無任何光線干擾。</li>
+                             <li>使用遮光窗簾，遮蔽窗外光源。</li>
+                             <li>用貼紙遮蓋所有電器上的微小指示燈。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="slide8" class="slide">
+        <div class="slide-content text-center">
+            <h2 class="text-4xl md:text-6xl font-black mb-6">守護視力，從管理「光」開始。</h2>
+            <div class="card p-8 rounded-lg max-w-4xl mx-auto">
+                <p class="text-xl md:text-2xl">近視，不僅是屈光問題，更是<span class="text-accent font-bold">生活方式</span>導致的<span class="text-accent font-bold">生理節律失調</span>在眼部的表現。</p>
+                <p class="text-xl md:text-2xl mt-4">從今天起，讓我們不只關心孩子「看什麼」，更關心他們在「什麼光下」看。這才是釜底抽薪的視力守護之道。</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const accentColor = '#64ffda';
+        const textColor = '#e6f1ff';
+
+        new Chart(document.getElementById('luxChart'), {
+            type: 'bar',
+            data: {
+                labels: ['室內照明', '陰天戶外', '晴天戶外'],
+                datasets: [{
+                    label: '光照強度 (勒克斯)',
+                    data: [500, 10000, 100000],
+                    backgroundColor: ['#173A5E', '#306BAC', '#64ffda'],
+                    borderColor: '#0a192f',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    title: {
+                        display: true,
+                        text: '戶外與室內光照強度對比 (對數刻度)',
+                        color: textColor,
+                        font: { size: 18 }
+                    }
+                },
+                scales: {
+                    x: {
+                        type: 'logarithmic',
+                        grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                        ticks: { color: textColor, font: { size: 14 } },
+                        title: {
+                            display: true,
+                            text: '勒克斯 (Lux)',
+                            color: textColor
+                        }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: textColor, font: { size: 16 } }
+                    }
+                }
+            }
+        });
+
+        document.getElementById('prescription-container').addEventListener('click', function(e) {
+            const card = e.target.closest('.interactive-card');
+            if (card) {
+                const targetId = card.dataset.target;
+                const details = document.getElementById(targetId);
+                const allDetails = document.querySelectorAll('.interactive-card .details');
+
+                allDetails.forEach(el => {
+                    if (el.id !== targetId) {
+                        el.style.display = 'none';
+                    }
+                });
+                
+                if (details.style.display === 'block') {
+                    details.style.display = 'none';
+                } else {
+                    details.style.display = 'block';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
